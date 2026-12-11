@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAW122 Final Exam Study Reference</title>
+<meta name="claude:search" content="A condensed study reference for a Business Law (LAW122) final exam, covering contract law chapters 7 through 12: formation, consideration, terms, defects, discharge, breach and remedies. Dense outline with real case names and doctrines, organized by chapter, meant to be condensed onto a handwritten exam cheat sheet, not printed and brought in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette: ink-on-paper, a single deep maroon accent (law-book binding), warm paper neutrals */
+    --paper:#faf7f2; --paper-raised:#ffffff; --ink:#201a16; --ink-soft:#5a4f47;
+    --rule:#ddd2c4; --accent:#7a1f2b; --accent-soft:#f3e6e2; --accent-ink:#5c1620;
+    --warn-bg:#fff6e0; --warn-ink:#6b4a00; --warn-rule:#e8cf84;
+    --font-display:"Source Serif 4", Georgia, serif; --font-body:"Inter", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#171310; --paper-raised:#211b16; --ink:#efe7df; --ink-soft:#bcaf9f;
+      --rule:#3a2f27; --accent:#d98a93; --accent-soft:#2c1c1e; --accent-ink:#f0b9bf;
+      --warn-bg:#2b2208; --warn-ink:#e8cf84; --warn-rule:#5a4411;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#171310; --paper-raised:#211b16; --ink:#efe7df; --ink-soft:#bcaf9f;
+    --rule:#3a2f27; --accent:#d98a93; --accent-soft:#2c1c1e; --accent-ink:#f0b9bf;
+    --warn-bg:#2b2208; --warn-ink:#e8cf84; --warn-rule:#5a4411;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-body); line-height:1.5; font-size:15px;
+    padding:0 0 64px 0;
+  }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 20px; }
+
+  .banner{
+    background:var(--warn-bg); color:var(--warn-ink); border-bottom:1px solid var(--warn-rule);
+    padding:14px 20px;
+  }
+  .banner .inner{ max-width:980px; margin:0 auto; display:flex; gap:12px; align-items:flex-start; }
+  .banner svg{ flex:none; width:20px; height:20px; margin-top:2px; }
+  .banner p{ margin:0; font-size:13.5px; line-height:1.5; }
+  .banner b{ font-weight:700; }
+
+  header.top{ padding:36px 0 20px; border-bottom:2px solid var(--ink); }
+  header.top .kicker{
+    font-family:var(--font-body); font-weight:600; font-size:12px; letter-spacing:.09em;
+    text-transform:uppercase; color:var(--accent-ink);
+  }
+  header.top h1{
+    font-family:var(--font-display); font-weight:700; font-size:clamp(28px,4vw,40px);
+    margin:6px 0 10px; text-wrap:balance;
+  }
+  header.top .sub{ color:var(--ink-soft); font-size:14.5px; max-width:70ch; }
+  header.top .crosslink{ margin-top:10px; font-size:13px; }
+  header.top .crosslink a{ color:var(--accent-ink); font-weight:600; }
+
+  .examcard{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule);
+    border:1px solid var(--rule); margin:22px 0; border-radius:8px; overflow:hidden;
+  }
+  .examcard .cell{ background:var(--paper-raised); padding:14px 16px; }
+  .examcard .cell .n{ font-family:var(--font-display); font-weight:700; font-size:20px; }
+  .examcard .cell .l{ font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+
+  .irac{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:22px 0 30px;
+  }
+  .irac .step{
+    background:var(--accent-soft); border:1px solid var(--rule); border-radius:8px; padding:12px 14px;
+  }
+  .irac .step .letter{ font-family:var(--font-display); font-weight:700; color:var(--accent-ink); font-size:22px; line-height:1; }
+  .irac .step .label{ font-weight:600; font-size:13px; margin:4px 0 3px; }
+  .irac .step .desc{ font-size:12.5px; color:var(--ink-soft); }
+
+  .sheetmap{
+    border:1px dashed var(--rule); border-radius:8px; padding:14px 16px; margin:0 0 36px;
+    font-size:13px; color:var(--ink-soft);
+  }
+  .sheetmap b{ color:var(--ink); }
+
+  nav.toc{
+    display:flex; flex-wrap:wrap; gap:8px; margin:0 0 36px; padding:16px 0 0;
+  }
+  nav.toc a{
+    font-size:13px; font-weight:600; color:var(--accent-ink); text-decoration:none;
+    background:var(--accent-soft); border:1px solid var(--rule); padding:6px 12px; border-radius:999px;
+  }
+
+  section.chapter{ margin:0 0 48px; scroll-margin-top:16px; }
+  section.chapter > .chhead{
+    display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink);
+    padding-bottom:8px; margin-bottom:16px; flex-wrap:wrap;
+  }
+  section.chapter > .chhead .num{
+    font-family:var(--font-display); font-weight:700; font-size:30px; color:var(--accent-ink);
+  }
+  section.chapter > .chhead h2{ font-family:var(--font-display); font-weight:700; font-size:21px; margin:0; }
+  section.chapter > .chhead .pages{ font-size:12px; color:var(--ink-soft); margin-left:auto; }
+
+  .block{ margin:0 0 18px; }
+  .block h3{
+    font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:700;
+    color:var(--accent-ink); margin:0 0 8px; border-left:3px solid var(--accent); padding-left:8px;
+  }
+  .block p{ margin:0 0 8px; }
+  .block ul{ margin:0 0 8px; padding-left:20px; }
+  .block li{ margin:0 0 5px; }
+  .block li::marker{ color:var(--accent); }
+  .case{ color:var(--ink); font-style:italic; }
+  .tag{
+    display:inline-block; font-style:normal; font-size:11px; font-weight:600;
+    background:var(--accent-soft); color:var(--accent-ink); border-radius:4px; padding:1px 6px; margin-right:4px;
+  }
+
+  .twocol{ display:grid; grid-template-columns:1fr 1fr; gap:0 28px; }
+  @media (max-width:760px){ .twocol{ grid-template-columns:1fr; } .examcard{ grid-template-columns:repeat(2,1fr);} .irac{ grid-template-columns:repeat(2,1fr);} }
+
+  .flag{
+    background:var(--warn-bg); border:1px solid var(--warn-rule); color:var(--warn-ink);
+    border-radius:6px; padding:8px 12px; font-size:12.5px; margin:10px 0;
+  }
+
+  .endcounts{
+    font-size:12px; color:var(--ink-soft); border-top:1px solid var(--rule); padding-top:10px; margin-top:4px;
+  }
+
+  footer{ margin-top:40px; padding-top:20px; border-top:1px solid var(--rule); color:var(--ink-soft); font-size:12px; }
+</style>
+</head>
+<body>
+
+  <div class="banner">
+    <div class="inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+      <p><b>This is a study reference, not an exam sheet.</b> LAW122's cheat-sheet policy requires your two sheets (4 pages max) to be <b>handwritten by you</b> — printed, photocopied or digital sheets are an academic integrity violation. Use this page to study and to decide what's worth copying in your own hand; don't print it.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="kicker">LAW122 · Business Law · Final Exam</div>
+      <h1>Contracts, Ch. 7&ndash;12 Study Reference</h1>
+      <p class="sub">Condensed from <i>Managing the Law: The Legal Aspects of Doing Business</i>, 7th ed. (McInnes et al.), lecture slides, and course assessment style. Covers exactly the final exam's scope &mdash; nothing from Weeks 1&ndash;6.</p>
+      <p class="crosslink">Looking for practice scenarios instead? &rarr; <a href="index.html">LAW122 IRAC Practice</a></p>
+    </header>
+
+    <div class="examcard">
+      <div class="cell"><div class="n">3 hrs</div><div class="l">Exam length</div></div>
+      <div class="cell"><div class="n">55%</div><div class="l">of final grade</div></div>
+      <div class="cell"><div class="n">Ch 7&ndash;12</div><div class="l">non-cumulative</div></div>
+      <div class="cell"><div class="n">Scenario</div><div class="l">+ explain, not MC/TF</div></div>
+    </div>
+
+    <div class="irac">
+      <div class="step"><div class="letter">I</div><div class="label">Issue</div><div class="desc">Who's in dispute, over what &mdash; name the parties and the legal question.</div></div>
+      <div class="step"><div class="letter">R</div><div class="label">Rule</div><div class="desc">State the doctrine/test/case that governs &mdash; the actual legal standard.</div></div>
+      <div class="step"><div class="letter">A</div><div class="label">Application</div><div class="desc">Apply the rule to these specific facts &mdash; this is where most marks live.</div></div>
+      <div class="step"><div class="letter">C</div><div class="label">Conclusion</div><div class="desc">Say who wins/what the outcome is, directly.</div></div>
+    </div>
+
+    <div class="sheetmap">
+      <b>Suggested handwritten-sheet split</b> (chapters are roughly even in density): Sheet 1 side A &rarr; Ch 7&ndash;8, side B &rarr; Ch 9&ndash;10. Sheet 2 side A &rarr; Ch 11, side B &rarr; Ch 12 (remedies is the densest chapter). Leave room on each side for the IRAC skeleton above &mdash; you'll reuse it on every question.
+    </div>
+
+    <nav class="toc">
+      <a href="#ch7">Ch 7 &middot; Formation</a>
+      <a href="#ch8">Ch 8 &middot; Consideration &amp; Privity</a>
+      <a href="#ch9">Ch 9 &middot; Representations &amp; Terms</a>
+      <a href="#ch10">Ch 10 &middot; Defects</a>
+      <a href="#ch11">Ch 11 &middot; Discharge &amp; Breach</a>
+      <a href="#ch12">Ch 12 &middot; Remedies</a>
+    </nav>
+
+    <!-- CH 7 -->
+    <section class="chapter" id="ch7">
+      <div class="chhead"><span class="num">7</span><h2>The Nature and Creation of Contracts</h2><span class="pages">pp.165&ndash;188 &middot; Week 7</span></div>
+      <div class="twocol">
+        <div>
+          <div class="block">
+            <h3>Intention to create legal relations</h3>
+            <ul>
+              <li><b>Objective test</b>: what would a reasonable person in the parties' position think &mdash; not private intentions.</li>
+              <li>Business dealings: intention <b>presumed</b>. Family/social: <b>not presumed</b>. Both rebuttable.</li>
+              <li>Rebut business presumption: express "not legally binding" clause. Rebut family: evidence it was meant seriously.</li>
+              <li><b>Comfort letter</b>: moral, not legal duty (reputation only).</li>
+              <li><span class="case">Fobasco v Cogan</span> (1990) &mdash; friends sharing season tickets for years: contract or social arrangement?</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Offer</h3>
+            <ul>
+              <li><b>Invitation to treat</b> (not an offer): priced shelf goods, ads, catalogues &mdash; unless the ad clearly limits exposure ("first 10 customers").</li>
+              <li>Must be communicated <i>as an offer</i> to the offeree &mdash; <span class="case">Blair v Western Mutual</span> (secretary overhears bonus plan while typing: not an offer to her).</li>
+              <li><b>Revocation</b>: anytime before acceptance, effective only once communicated (reliable 3rd-party news counts). A firm offer/promise to keep open is still revocable &mdash; <span class="case">Dickinson v Dodds</span> (1876) &mdash; unless paid for (<b>option</b>, binding).</li>
+              <li><b>Tenders</b>: Contract A (bidding process, forms on submission, binds all bidders) + Contract B (the work, winner only).</li>
+              <li>Ends by: acceptance, revocation, rejection, counter-offer (= rejection + new offer), lapse (stated or reasonable time), death/insanity (unless non-personal, e.g. land).</li>
+              <li><b>Battle of the forms</b>: competing standard forms &mdash; courts weigh practice, past dealings, sequence.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Acceptance</h3>
+            <ul>
+              <li>Must be communicated, unequivocal, mirror the offer exactly. Silence is <b>never</b> acceptance alone.</li>
+              <li>Conduct can accept &mdash; <span class="case">South West Terminal v Achter</span> (2023/24) &mdash; thumbs-up emoji, given past dealing habits.</li>
+              <li><b>Bilateral</b> (promise/promise) vs <b>unilateral</b> (promise/act, formed only on full performance).</li>
+              <li><span class="case">Carlill v Carbolic Smoke Ball</span> (1893) &mdash; reward ad = offer; using product as directed = acceptance, no notice needed. Offeree must know of the offer when acting; motive irrelevant.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Acceptance at a distance</h3>
+            <ul>
+              <li><b>Instantaneous</b> (phone/fax): effective when/where <i>received</i>.</li>
+              <li><b>Postal rule</b>: effective when/where <i>sent</i>, even if lost &mdash; offeror can't revoke after posting.</li>
+              <li><b>Electronic</b> (e.g. Ontario Electronic Commerce Act): sent = leaves sender's control; received = retrievable on designated system, even unread.</li>
+            </ul>
+          </div>
+          <div class="flag">Watch for: unilateral vs bilateral classification, and whether silence/conduct crosses the line into acceptance.</div>
+        </div>
+      </div>
+      <div class="endcounts">Textbook: 20 review questions, 13 case problems.</div>
+    </section>
+
+    <!-- CH 8 -->
+    <section class="chapter" id="ch8">
+      <div class="chhead"><span class="num">8</span><h2>Consideration and Privity</h2><span class="pages">pp.189&ndash;212 &middot; Week 8</span></div>
+      <div class="twocol">
+        <div>
+          <div class="block">
+            <h3>Consideration</h3>
+            <ul>
+              <li>Must be <b>sufficient</b> (law values it) but need not be <b>adequate</b> (equal value) &mdash; "peppercorn theory". Love/affection alone: not sufficient.</li>
+              <li><b>Forbearance to sue</b>: good consideration if honestly believed, even if claim would lose &mdash; <span class="case">DCB v Zellers</span> (1996).</li>
+              <li><b>Past consideration</b> doesn't count. But work done <i>at request</i> implies a promise to pay reasonable price (quantum meruit).</li>
+              <li>Pre-existing duty to <b>third party</b> = new consideration (<span class="case">Pao On v Lau Yiu Long</span>). Duty to <b>same party</b> = not new consideration &mdash; <span class="case">Gilbert Steel v University Construction</span> (1976).</li>
+              <li><b>Part payment of debt</b>: default, creditor can still claim balance. Exceptions: seal, something new however small, statute, <b>promissory estoppel</b>.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Without consideration</h3>
+            <ul>
+              <li><b>Seal</b>: mark of intent to be bound, applied at signing.</li>
+              <li><b>Promissory estoppel</b>: needs (1) clear representation, (2) reliance making retraction unfair, (3) no inequitable conduct, (4) existing legal relationship. "Shield, not sword" in Canada. &mdash; <span class="case">Central London Property v High Trees</span> (1947).</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Privity</h3>
+            <ul>
+              <li>Only parties to a contract can sue/be sued on it &mdash; third-party beneficiary generally can't enforce.</li>
+              <li><b>5 ways around it</b>: (1) <b>Assignment</b> of rights (equitable vs statutory; "subject to the equities"); (2) <b>Trust</b> (promisee holds for beneficiary); (3) <b>Statute</b> (e.g. life insurance); (4) <b>Employment</b> &mdash; <span class="case">London Drugs v Kuehne &amp; Nagel</span> (1992 SCC): employees rely on employer's exclusion clause if it covers them + damage occurred during contracted work; (5) <b>Himalaya clause</b> (carrier as agent for stevedores).</li>
+            </ul>
+          </div>
+          <div class="flag">Watch for: Gilbert Steel (same-party duty) vs Pao On (third-party duty) &mdash; easy to mix up which one fails for consideration.</div>
+        </div>
+      </div>
+      <div class="endcounts">Textbook: 19 review questions, 12 case problems.</div>
+    </section>
+
+    <!-- CH 9 -->
+    <section class="chapter" id="ch9">
+      <div class="chhead"><span class="num">9</span><h2>Representations and Terms</h2><span class="pages">pp.213&ndash;245 &middot; Week 9</span></div>
+      <div class="twocol">
+        <div>
+          <div class="block">
+            <h3>Puff / representation / term</h3>
+            <ul>
+              <li><b>Puff</b>: sales hype, no effect. <b>Representation</b>: induced the contract, not part of it &mdash; false = rescission (backward-looking). <b>Term</b>: promise inside the deal &mdash; breach = damages (forward-looking).</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Misrepresentation</h3>
+            <ul>
+              <li>Elements: false, positive statement, about past/present fact, induced the contract.</li>
+              <li>Silence usually fine (buyer beware) <i>except</i>: once-true-now-false statement uncorrected, half-truths, utmost good faith contracts (insurance), fiduciary relationships, statutory duties, active concealment.</li>
+              <li>Inducement: material to a reasonable person <i>and</i> actually influenced this claimant &mdash; <span class="case">Redgrave v Hurd</span> (1881, buyer's own failure to check isn't necessarily a bar).</li>
+              <li>3 types: <b>innocent</b> / <b>negligent</b> / <b>fraudulent</b> (knew, wilfully blind, or reckless). All three &rarr; rescission; negligent/fraudulent also &rarr; tort damages.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Terms &amp; interpretation</h3>
+            <ul>
+              <li><b>Parol evidence rule</b>: written document is the whole deal &mdash; exceptions: drafting error, defective formation, ambiguity, incomplete writing, collateral contract.</li>
+              <li>Interpretation: literal vs <b>contextual</b> (current SCC emphasis) vs golden rule vs <b>contra proferentem</b> (ambiguity against drafter).</li>
+              <li><b>Implied terms</b>: by statute (Sale of Goods Act) or by courts (custom, business efficacy, <b>good faith duty of honest performance</b> &mdash; <span class="case">Bhasin v Hrynew</span>, 2014 SCC: can't lie/mislead about performance, applies to every contract, can't be excluded).</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Standard forms &amp; exclusion clauses</h3>
+            <ul>
+              <li>Clickwrap (click to agree) vs browsewrap (bound by continued use) &mdash; <span class="case">Century 21 v Rogers</span> (2011).</li>
+              <li>Exclusion clause enforced if: reasonable notice <i>before</i> contracting, assent, covers the facts, not unconscionable, no public policy bar. <span class="case">Tilden Rent-a-Car v Clendenning</span> (1978): hidden exclusion in "full coverage" not enforced on a rushed signing.</li>
+              <li>Boilerplate: exclusion, force majeure, confidentiality, arbitration, jurisdiction, entire agreement.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="endcounts">Textbook: 20 review questions, 12 case problems.</div>
+    </section>
+
+    <!-- CH 10 -->
+    <section class="chapter" id="ch10">
+      <div class="chhead"><span class="num">10</span><h2>Contractual Defects</h2><span class="pages">pp.246&ndash;277 &middot; Week 10</span></div>
+      <div class="twocol">
+        <div>
+          <div class="block">
+            <h3>Effects cheat sheet</h3>
+            <ul>
+              <li><b>Void</b> = never a contract. <b>Voidable</b> = valid until cancelled by protected party. <b>Unenforceable</b> = valid, court won't enforce.</li>
+              <li>Incapacity, duress, undue influence, unconscionability &rarr; usually <b>voidable</b>. Fundamental mistake, non est factum &rarr; <b>void</b>. No required writing &rarr; <b>unenforceable</b>.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Capacity &amp; unfair bargaining</h3>
+            <ul>
+              <li>Minors: necessities &amp; beneficial employment enforceable; else voidable by minor &mdash; <span class="case">Staples v Varga</span> (1995).</li>
+              <li><b>Duress</b> (person/goods/economic) &mdash; only needs to be ONE reason for signing (<span class="case">Barton v Armstrong</span>, 1976). Economic duress: no practical alternative is the key factor.</li>
+              <li><b>Undue influence</b>: psychological manipulation. Special relationship &rarr; influence presumed; suspicious transaction &rarr; causation presumed (rebuttable). <span class="case">Allcard v Skinner</span>.</li>
+              <li><b>Unconscionability</b>: inequality of power + unfair terms &mdash; <span class="case">Uber v Heller</span> (2020 SCC): arbitration-in-Amsterdam clause struck; no need to prove knowing exploitation anymore.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Mistake (rare to succeed)</h3>
+            <ul>
+              <li><b>Identity</b>: <span class="case">Shogun Finance v Hudson</span> (2003) &mdash; stolen identity, sale void.</li>
+              <li><b>Subject matter</b>: <span class="case">Raffles v Wichelhaus</span> (1864) &mdash; two ships "Peerless", no meeting of minds.</li>
+              <li><b>Frustration</b> (later event, impossible/radically different &mdash; not just harder/costlier): Frustrated Contracts Acts discharge unperformed obligations, generally recover payments. COVID frustration claims mostly failed.</li>
+              <li><b>Non est factum</b>: misrepresentation + radical mistake about the document; carelessness defeats it &mdash; <span class="case">Saunders v Anglia</span> (1971).</li>
+              <li><b>Rectification</b>: fixes the document to match a prior oral agreement &mdash; <span class="case">Sylvan Lake Golf</span> (2002 SCC): "110 yards" written as "110 feet".</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Writing &amp; illegality</h3>
+            <ul>
+              <li>Statute of Frauds: land interests, guarantees, &gt;1-year contracts need written evidence + signature of party sued.</li>
+              <li>Illegality: statutes, crimes/torts, public policy. <b>Blue pencil</b> (delete bad words) vs <b>notional severance</b> (rewrite). <span class="case">New Solutions Financial v Transport North America</span> (2004 SCC): interest cut to the 60% criminal cap.</li>
+            </ul>
+          </div>
+          <div class="flag">Note: the chapter's own learning objective says six capacity-party types but the body lists seven &mdash; textbook inconsistency, not your error if you can't reconcile it.</div>
+        </div>
+      </div>
+      <div class="endcounts">Textbook: 20 review questions, 12 case problems.</div>
+    </section>
+
+    <!-- CH 11 -->
+    <section class="chapter" id="ch11">
+      <div class="chhead"><span class="num">11</span><h2>Discharge and Breach</h2><span class="pages">pp.278&ndash;302 &middot; Week 11</span></div>
+      <div class="twocol">
+        <div>
+          <div class="block">
+            <h3>4 ways a contract ends</h3>
+            <ul>
+              <li><b>Performance</b> (must be exact, subject to substantial performance), <b>agreement</b>, <b>operation of law</b>, <b>breach</b>.</li>
+              <li><b>Time of the essence</b>: only if agreed up front, later made essential by notice, or no date set (then "reasonable time").</li>
+              <li><b>Substantial performance</b>: basically complete but minor defect &rarr; discharged, price reduced by cost to fix. <b>Entire contract</b> exception: nothing owed until all done &mdash; walk away early, get paid for materials only, not labour.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Termination by agreement (7 ways)</h3>
+            <ul>
+              <li>Option to terminate; conditional contracts (condition subsequent/precedent); <b>rescission</b> (executory, mutual give-up = consideration); <b>accord &amp; satisfaction</b> (need something new when one side fully performed); <b>novation</b> (new contract, all parties consent); <b>release</b> (under seal); <b>waiver</b> (no consideration, cautious enforcement, retractable with notice).</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Term classification &amp; breach</h3>
+            <ul>
+              <li><b>Condition</b> (breach &rarr; discharge or affirm, your choice) vs <b>warranty</b> (damages only) vs <b>intermediate/innominate</b> (wait and see how serious the actual breach was) &mdash; <span class="case">Hong Kong Fir Shipping v Kawasaki Kisen Kaisha</span> (1962): wrongly discharging on a misclassified term puts <i>you</i> in breach.</li>
+              <li>Breach types: defective performance (strict liability), deviation (carriage of goods), self-induced impossibility (no excuse), <b>anticipatory breach</b> (sue immediately; election to affirm/discharge is final &mdash; "writ in water" until accepted).</li>
+              <li>Discharge for breach &ne; rescission: contract still exists for remedial purposes (e.g. exclusion clause can still apply).</li>
+              <li>Bars to discharge: election is final, can't give back an accepted benefit, sometimes discharge is required (personal-service contracts).</li>
+            </ul>
+          </div>
+          <div class="flag">Watch for: classifying a term wrong and "discharging" when you shouldn't &mdash; that itself becomes your breach (Hong Kong Fir).</div>
+        </div>
+      </div>
+      <div class="endcounts">Textbook: 20 review questions, 12 case problems.</div>
+    </section>
+
+    <!-- CH 12 -->
+    <section class="chapter" id="ch12">
+      <div class="chhead"><span class="num">12</span><h2>Contractual Remedies</h2><span class="pages">pp.303&ndash;329 &middot; Week 12</span></div>
+      <div class="twocol">
+        <div>
+          <div class="block">
+            <h3>Damages &mdash; 6 measures</h3>
+            <ul>
+              <li><b>Expectation</b> (default, forward-looking): value expected minus cost expected. Cost-of-cure vs loss-of-value &mdash; <span class="case">Groves v John Wunder</span> (cost of cure awarded even if &gt; value added) vs disproportionate pool case (refused). Alternative performance: damages = <i>minimum</i> owed &mdash; <span class="case">Hamilton v Open Window Bakery</span> (2004 SCC). Mental distress recoverable if peace of mind was part of the deal &mdash; <span class="case">Fidler v Sun Life</span> (2006 SCC).</li>
+              <li><b>Remoteness</b> (assessed at contract formation): subjective (defendant knew) or objective (reasonable person would foresee) &mdash; <span class="case">Victoria Laundry v Newman</span> (1949): ordinary profit recoverable, unusual lucrative contract not.</li>
+              <li><b>Mitigation</b>: can't recover losses unreasonably failed to minimize; can recover mitigation costs.</li>
+              <li><b>Reliance</b> damages (backward, wasted expenses) &mdash; capped by an unprofitable bargain.</li>
+              <li><b>Disgorgement</b>/account of profits (defendant's gain, exceptional cases) &mdash; <span class="case">AG v Blake</span> (2001 UKHL, defector's book profits).</li>
+              <li><b>Nominal</b> (breach is actionable per se); <b>liquidated damages</b> (genuine pre-estimate, enforced) vs <b>penalty</b> (struck down); <b>punitive</b> (rare &mdash; needs harsh/malicious conduct + an independent actionable wrong, e.g. a tort).</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="block">
+            <h3>Equitable remedies (discretionary)</h3>
+            <ul>
+              <li><b>Specific performance</b>: only if damages inadequate (unique goods; land needs genuine substantial interest now, not automatic), no ongoing judicial supervision, no personal services, mutuality.</li>
+              <li><b>Injunctions</b>: easier to get than specific performance &mdash; <span class="case">Warner Bros v Nelson</span> (Bette Davis, 1937, can enjoin working for a rival without forcing her to perform) vs <span class="case">Page One Records v Britton</span> (1968, refused where it would force unemployment).</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Exclusion clauses &amp; unjust enrichment</h3>
+            <ul>
+              <li>Exclusion clauses: construed strictly against drafter, need notice before contracting + proof of agreement; 3-part unfairness test (interpretation &rarr; unconscionability at time of contracting &rarr; public policy).</li>
+              <li><b>Unjust enrichment</b> (separate cause of action): enrichment + corresponding deprivation + no juristic reason. <b>Contract trumps unjust enrichment</b> &mdash; only available when there's a gap (no contract, contract doesn't cover this transfer, rescinded, or discharged for breach). <span class="case">Boomer v Muir</span> (1933): recovered true market value of work, far above a bad-bargain contract price, by suing in unjust enrichment instead.</li>
+            </ul>
+          </div>
+          <div class="flag">Watch for: when a plaintiff is better off suing in unjust enrichment than for ordinary breach damages &mdash; only when the underlying deal was a bad bargain for them.</div>
+        </div>
+      </div>
+      <div class="endcounts">Textbook: 20 review questions, 12 case problems.</div>
+    </section>
+
+    <footer>
+      Built from the Pearson+ eText (7th ed.), D2L lecture slides, and the course's own assessment style (Week 3 Quiz format + outline learning outcomes). Study draft for LAW122, Fall 2026 &mdash; condense into your own handwriting before the final.
+    </footer>
+  </div>
+</body>
+</html>

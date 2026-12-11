@@ -11,6 +11,10 @@ The exam is scenario-based, so this is not a multiple-choice quiz. Each card giv
 
 The scenarios are original hypotheticals written to test the textbook's doctrines and case law. They are not past exam questions or the textbook's own case problems. This is a study aid, not legal advice.
 
+## Study reference
+
+`reference.html` is a condensed chapter-by-chapter outline (Ch 7-12): doctrines, tests, and the real case names, organized for picking what's worth copying onto your own handwritten exam cheat sheet. It's a study aid, not a printable/digital cheat sheet — LAW122 requires the two sheets to be handwritten.
+
 ## Running it
 
-Open `index.html` in a browser. There is no build step. Web fonts load from Google Fonts, with system fallbacks when offline.
+Open `index.html` (practice scenarios) or `reference.html` (study outline) in a browser. There is no build step. Web fonts load from Google Fonts, with system fallbacks when offline.
