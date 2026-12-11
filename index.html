@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="IRAC scenario practice for the LAW122 final exam, Chapters 7-12 (contracts).">
+<title>LAW122 IRAC Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2efe6; --surface:#fffdf8; --ink:#1c2320; --muted:#5d665f; --line:#d9d3c3;
+  --accent:#1f5c46; --accent-fg:#fffdf8; --accent-soft:#e3ede6;
+  --i:#1f5c46; --r:#8a5a0b; --a:#2f4f86; --c:#8c2f39;
+  --shadow:0 1px 2px rgba(40,34,20,.06),0 6px 20px rgba(40,34,20,.06);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#121614; --surface:#1b211e; --ink:#e9ece6; --muted:#a2ada5; --line:#303a34;
+  --accent:#7fcaa8; --accent-fg:#0e1512; --accent-soft:#1f2f27;
+  --i:#7fcaa8; --r:#e2b45c; --a:#93b4ee; --c:#ee949d;
+  --shadow:none;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121614; --surface:#1b211e; --ink:#e9ece6; --muted:#a2ada5; --line:#303a34;
+  --accent:#7fcaa8; --accent-fg:#0e1512; --accent-soft:#1f2f27;
+  --i:#7fcaa8; --r:#e2b45c; --a:#93b4ee; --c:#ee949d;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);
+  padding:28px max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1060px;margin:0 auto}
+header{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:22px}
+h1{font:600 clamp(1.6rem,4.5vw,2.2rem)/1.15 var(--serif);margin:0;text-wrap:balance}
+.note{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+.page{display:flex;gap:26px;align-items:flex-start}
+main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sidebar{flex:0 0 300px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px 20px}
+button{font:600 .95rem var(--sans);cursor:pointer;border-radius:8px;min-height:42px;padding:8px 16px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:999px;min-height:36px;padding:5px 14px;font-size:.9rem}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.switch{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;cursor:pointer;min-height:42px}
+.switch input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.progress{height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .2s}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tag{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.facts h2{font:700 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.facts{padding:22px 24px}
+#scenario{font:400 1.25rem/1.6 var(--serif);margin:0}
+.reveal{width:100%;margin-top:20px;background:var(--accent);border-color:var(--accent);color:var(--accent-fg);min-height:48px;font-size:1rem}
+.reveal:hover{filter:brightness(1.08)}
+.irac{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.irac li{--k:var(--i);display:grid;grid-template-columns:56px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.irac li:nth-child(2){--k:var(--r)}
+.irac li:nth-child(3){--k:var(--a)}
+.irac li:nth-child(4){--k:var(--c)}
+.letter{display:flex;justify-content:center;padding-top:12px;font:600 1.9rem/1 var(--serif);color:var(--k);
+  background:color-mix(in srgb,var(--k) 12%,transparent);border-right:3px solid var(--k)}
+.body{padding:13px 18px 15px;min-width:0}
+.body h3{margin:0 0 4px;font:700 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--k)}
+.body p{margin:0;overflow-wrap:break-word}
+.nav{display:flex;gap:10px}
+.nav button{flex:1}
+.side h2{font:600 1.2rem var(--serif);margin:0 0 10px}
+.side p{margin:0 0 10px;font-size:.9rem}
+.load,.src{list-style:none;margin:0;padding:0}
+.load li,.src li{border-top:1px solid var(--line);padding:9px 0;font-size:.9rem;line-height:1.45}
+.load li:last-child,.src li:last-child{padding-bottom:0}
+.load b{color:var(--accent)}
+.load span{display:block;color:var(--muted);font-size:.82rem}
+.src li{color:var(--muted);font-size:.84rem}
+.src b{color:var(--ink)}
+@media (max-width:860px){.page{flex-direction:column;align-items:stretch}.sidebar{flex:none}}
+@media (max-width:480px){
+  body{font-size:16px;padding-top:18px}
+  .card{padding:15px 16px}
+  .facts{padding:18px 16px}
+  #scenario{font-size:1.13rem}
+  .irac li{grid-template-columns:38px 1fr}
+  .letter{font-size:1.4rem}
+  .body{padding:11px 13px 13px}
+}
+@media (prefers-reduced-motion:reduce){.progress span{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>LAW122 IRAC Practice</h1>
+  <p class="note">Practice tool for LAW122's Ch7-12 final exam — scenarios are original hypotheticals testing real doctrines, not past exam questions.</p>
+</header>
+<div class="page">
+<main>
+  <div class="chips" id="chips" role="group" aria-label="Chapter"></div>
+  <div class="tools">
+    <label class="switch"><input type="checkbox" id="shuffle"> Shuffle</label>
+    <button type="button" id="restart">Restart</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+  <article class="card facts">
+    <div class="meta">
+      <span class="tag" id="tag"></span>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <h2>Fact pattern</h2>
+    <p id="scenario"></p>
+    <button type="button" class="reveal" id="reveal" aria-expanded="false" aria-controls="answer">Think it through, then reveal the answer</button>
+  </article>
+
+  <section id="answer" aria-label="Model answer" tabindex="-1" hidden>
+    <ol class="irac">
+      <li><span class="letter" aria-hidden="true">I</span><div class="body"><h3>Issue / Parties</h3><p id="issue"></p></div></li>
+      <li><span class="letter" aria-hidden="true">R</span><div class="body"><h3>Rule</h3><p id="rule"></p></div></li>
+      <li><span class="letter" aria-hidden="true">A</span><div class="body"><h3>Application</h3><p id="application"></p></div></li>
+      <li><span class="letter" aria-hidden="true">C</span><div class="body"><h3>Conclusion</h3><p id="conclusion"></p></div></li>
+    </ol>
+  </section>
+
+  <nav class="nav" aria-label="Scenario navigation">
+    <button type="button" id="prev">&larr; Previous</button>
+    <button type="button" id="next">Next scenario &rarr;</button>
+  </nav>
+</main>
+
+<aside class="sidebar" aria-label="Final exam reference">
+  <div class="card side">
+    <h2>Final Exam Course Load</h2>
+    <p><b>Final Exam:</b> 3 hours, 55% of grade, non-cumulative — covers only Ch 7-12.</p>
+    <p>Question format: scenario-based — identify the issue/parties and applicable rule, then apply it to the facts and reach a conclusion (IRAC), NOT multiple choice/true-false.</p>
+    <ol class="load">
+      <li><b>Ch 7</b> — The Nature and Creation of Contracts <span>pp.165-188 · Week 7</span></li>
+      <li><b>Ch 8</b> — Consideration and Privity <span>pp.189-212 · Week 8</span></li>
+      <li><b>Ch 9</b> — Representations and Terms <span>pp.213-245 · Week 9</span></li>
+      <li><b>Ch 10</b> — Contractual Defects <span>pp.246-277 · Week 10</span></li>
+      <li><b>Ch 11</b> — Discharge and Breach <span>pp.278-302 · Week 11</span></li>
+      <li><b>Ch 12</b> — Contractual Remedies <span>pp.303-329 · Week 12</span></li>
+    </ol>
+  </div>
+  <div class="card side">
+    <h2>Sources</h2>
+    <ul class="src">
+      <li><b>Textbook:</b> Managing the Law: The Legal Aspects of Doing Business, 7th ed. (McInnes et al., Pearson, 2026), Ch 7-12.</li>
+      <li><b>D2L lecture slides:</b> LAW122 101 F2026, "Class 6" through "Class 11" modules (D2L's own class numbering skips Reading Week and the midterm session, so Class 6=Ch7 ... Class 11=Ch12).</li>
+      <li><b>Scenario questions:</b> original hypotheticals written to test the textbook's real doctrines and case law, not copies of the textbook's own end-of-chapter case problems.</li>
+    </ul>
+  </div>
+</aside>
+</div>
+</div>
+
+<script>
+const SCENARIOS = [
+
+// ============================= CHAPTER 7 — FORMATION =============================
+{
+  ch: 7,
+  topic: "Invitation to treat vs. self-limiting offer",
+  scenario: "A bakery posts a sign in its window: \"Opening week special — first 5 customers get a wedding cake for $1.\" On opening morning, 20 people line up. The first 5 pay $1 each and the owner hands over cakes. The 6th customer in line, Priya, says she's owed a cake too since she \"answered the ad\" by showing up. The owner refuses.",
+  issue: "Priya (would-be buyer) v. the bakery (owner). Was the window sign an offer Priya could accept merely by showing up, or only an invitation to treat / a limited offer that closed once 5 cakes were sold?",
+  rule: "Advertisements are normally an invitation to treat, not an offer — protecting the seller from unlimited acceptances. The exception is where the ad clearly limits its own exposure (e.g., \"first N customers\"), which courts treat as a genuine offer capable of acceptance by performance (compare the reward-ad reasoning in Carlill v Carbolic Smoke Ball, where a self-limiting promise was held to be an offer, accepted by the conduct the ad called for).",
+  application: "This sign names an exact, numerically capped exposure (\"first 5 customers... $1\"), which is exactly the kind of self-limiting language that takes an ad out of ordinary invitation-to-treat territory. The offer is accepted by the conduct described — paying $1 as one of the first five — not by merely joining the line. Priya was 6th; the offer had already been exhausted (accepted 5 times) before she could accept it. There is no requirement that the bakery notify latecomers the offer is closed; an offer simply ends once its stated capacity is used up.",
+  conclusion: "The bakery is not liable to Priya. The sign was an offer, but Priya never accepted it in time — she has no contract and no cake."
+},
+{
+  ch: 7,
+  topic: "Intention to create legal relations — family vs business",
+  scenario: "A father tells his adult daughter, \"If you move back home and manage my store for a year, I'll pay off your student loan.\" She quits her job, moves home, and runs the store for a year. At the end of the year he says it was \"just a way of saying thank you\" and refuses to pay anything toward the loan.",
+  issue: "The daughter v. the father. Was there intention to create legal relations behind a family promise, or is it presumed to be a non-binding social/family arrangement?",
+  rule: "Family and social arrangements are presumed NOT to carry an intention to be legally bound, but that presumption is rebuttable. Courts look at the objective circumstances — not what either party privately meant — including whether the arrangement involved serious reliance, financial stakes, and conduct more consistent with a business-like bargain than a casual family favour.",
+  application: "The presumption against family-arrangement intention applies, but the surrounding facts rebut it: a specific, substantial, quantifiable obligation (paying off a loan) was exchanged for a year of serious, economically significant performance (quitting a job, running a business for a year). A reasonable person observing this exchange — not a casual dinner invitation or a small gift — would conclude both sides intended to be bound, much as a parent's serious tuition commitment can rebut the family presumption.",
+  conclusion: "The arrangement is likely binding: the daughter can enforce the promise to pay off the loan, since the stakes and conduct rebut the usual family-dealing presumption."
+},
+{
+  ch: 7,
+  topic: "Firm offer vs. option; revocation before acceptance",
+  scenario: "A seller tells a buyer, \"I'll hold this antique desk for you at $2,000 for one week — no need to pay anything now.\" Four days later, without telling the buyer, the seller sells the desk to someone else for more money. The original buyer shows up on day 5, ready to pay $2,000, and is told it's already sold.",
+  issue: "The original buyer v. the seller. Was the seller's one-week \"hold\" promise binding, so that selling early was a breach?",
+  rule: "A firm offer — a promise to keep an offer open for a stated period — remains revocable unless the offeree gave something (consideration) for that promise, turning it into a separate option contract. Revocation is effective once reliably communicated, even through a third party, before acceptance.",
+  application: "The buyer paid nothing for the one-week hold; it is a bare promise to keep the offer open, not a paid-for option. Even though the seller acted inconsiderately by not notifying the buyer, the promise to hold for a week was never binding in the first place — the seller remained free to revoke by selling to someone else at any time before the buyer accepted.",
+  conclusion: "The seller is not liable. The \"hold\" was an unenforceable firm offer, not an option; selling to a third party effectively revoked it before the buyer accepted."
+},
+{
+  ch: 7,
+  topic: "Unilateral contract — offeree must know of the offer",
+  scenario: "A company posts online: \"$500 reward for information leading to recovery of our stolen delivery van.\" A former employee, unaware of the reward, happens to recognize the van and tips off police purely because she thought it was the right thing to do. The van is recovered. She later learns of the reward and claims it.",
+  issue: "The tipster v. the company. Can she claim the reward for a unilateral contract she fulfilled without knowing the offer existed?",
+  rule: "A unilateral contract (reward for an act) requires the offeree to know of the offer at the time of acting — an offer can only be accepted by someone aware of it; motive for acting is irrelevant, but awareness is essential.",
+  application: "The tipster performed the exact act the ad called for (giving information leading to recovery) and her motive (civic duty rather than greed) would not disqualify her if she had known of the offer. But she did not know of the reward when she acted — she cannot be said to have accepted an offer she was unaware existed, no matter how closely her conduct matches what the ad asked for.",
+  conclusion: "She is not entitled to the reward: without knowledge of the offer at the time she acted, there was no acceptance and no unilateral contract formed with her."
+},
+{
+  ch: 7,
+  topic: "Postal rule vs. instantaneous communication",
+  scenario: "A supplier in Toronto mails a signed offer to a buyer in Vancouver on Monday. On Wednesday, before the letter arrives, the supplier changes its mind and emails a revocation, which the buyer reads Wednesday afternoon. The buyer had already mailed back an acceptance letter Wednesday morning, before seeing the revocation email.",
+  issue: "The buyer v. the supplier. Is there a binding contract, given the timing of the mailed acceptance versus the emailed revocation?",
+  rule: "Under the postal rule, acceptance by mail is effective the moment it is posted, not when received — and once posted, the offeror can no longer revoke, even if the revocation reaches the offeree before the acceptance letter physically arrives. Revocation itself is only effective once communicated and received by the offeree.",
+  application: "The buyer posted the acceptance Wednesday morning. Under the postal rule, the contract formed at that moment — in Toronto's and Vancouver's mail, not when either letter is actually read. The supplier's revocation email, even though read Wednesday afternoon (before the physical acceptance letter arrived), came after the acceptance had already taken effect by post. Revocation cannot undo an acceptance that has already been validly made.",
+  conclusion: "A binding contract formed when the buyer posted the acceptance Wednesday morning; the supplier's later revocation email came too late to prevent the contract."
+},
+
+// ============================= CHAPTER 8 — CONSIDERATION & PRIVITY =============================
+{
+  ch: 8,
+  topic: "Pre-existing duty to the same party — no fresh consideration",
+  scenario: "A homeowner, Mr. Okafor, hires PaintCo to repaint his house for $4,000. Halfway through, PaintCo's owner says rising paint prices mean he needs $4,800 to finish, \"or I walk.\" Okafor, worried about an unfinished half-painted house before his daughter's wedding, agrees by text: \"Fine, $4,800, just finish it.\" PaintCo finishes. Okafor later pays only $4,000, arguing the extra $800 was never binding.",
+  issue: "PaintCo (promisee of the extra $800) v. Okafor (promisor). Is Okafor's promise to pay an extra $800 for the same job enforceable, or does it fail for lack of consideration?",
+  rule: "A promise to pay more for a party's own pre-existing contractual duty to the SAME party is not supported by fresh consideration — PaintCo was already bound to finish the job for $4,000, so finishing it again is nothing new (Gilbert Steel v University Construction). This differs from a duty owed to a third party, which does count as consideration (Pao On v Lau Yiu Long). Separately, if the extra promise was extracted by illegitimate pressure — no practical alternative, bad faith, no chance to protest or get advice — it may also be voidable for economic duress.",
+  application: "PaintCo gave nothing new for the extra $800: same painter, same house, same scope of work, already owed under the original $4,000 contract. Under Gilbert Steel this is a bare promise to pay more for an existing duty and fails for lack of consideration. It is also arguable as economic duress — Okafor had no practical alternative (a half-painted house before the wedding) and no real chance to negotiate or get advice before texting his agreement — though consideration alone already defeats the extra promise.",
+  conclusion: "The $800 promise is unenforceable. Okafor owes PaintCo only the original $4,000."
+},
+{
+  ch: 8,
+  topic: "Privity — third-party beneficiary generally can't enforce",
+  scenario: "A grandmother pays a travel agency in full for a vacation package explicitly \"for my grandson's 18th birthday trip.\" The agency later cancels the trip and refuses any refund or compensation. The grandson, who never paid anything and isn't named as a contracting party, tries to sue the agency directly for breach.",
+  issue: "The grandson v. the travel agency. Can a named beneficiary who gave no consideration and isn't a party to the contract sue the agency directly?",
+  rule: "Privity of contract means only parties to a contract can sue or be sued on it; a third-party beneficiary who gave no consideration generally cannot enforce it, even if the contract was clearly intended to benefit them. Exceptions exist (assignment, trust, statute, certain employment/Himalaya situations), but none apply automatically just because a contract names a beneficiary.",
+  application: "The grandson gave no consideration and is not a party to the contract between his grandmother and the agency — being named as the intended beneficiary of the trip is not enough on its own to let him sue. None of the recognized exceptions apply here: there's no assignment of rights to him, no trust set up over the promise, no relevant statute, and no employment/Himalaya-style situation.",
+  conclusion: "The grandson cannot sue the agency directly; only the grandmother, as the contracting party, has a claim for breach."
+},
+{
+  ch: 8,
+  topic: "Promissory estoppel as a shield, not a sword",
+  scenario: "A landlord tells a struggling tenant during a slow economic period, \"Don't worry about late fees for the next six months, just pay what you can.\" The tenant pays reduced rent for six months in reliance. Afterward, the landlord demands the tenant pay all the late fees that would have accrued during those six months.",
+  issue: "The tenant v. the landlord. Can the tenant rely on the landlord's promise to defeat the late-fee claim, even without giving anything in exchange for it?",
+  rule: "Promissory estoppel can stop a party from retracting a gratuitous promise not to enforce existing rights where there was a clear representation, reliance making retraction unfair, and no inequitable conduct by the party relying on it — but in Canada it operates only as a shield (a defence against a claim), not a sword (it cannot create a new cause of action). An existing legal relationship (here, the lease) is required.",
+  application: "The landlord made a clear representation (no late fees for six months), and the tenant relied on it by paying reduced amounts without complaint, within an existing lease relationship. The tenant is using this purely defensively — to resist the landlord's claim for the retroactive fees — not to create a new right of their own, which is exactly the shield use promissory estoppel is meant for.",
+  conclusion: "The tenant can successfully raise promissory estoppel as a defence; the landlord cannot retroactively collect the late fees for the six-month period covered by the promise."
+},
+{
+  ch: 8,
+  topic: "Forbearance to sue as consideration",
+  scenario: "After a minor fender-bender, Driver A tells Driver B, \"I genuinely believe you ran the red light and I could sue you for my bumper repair, but I'll let it go if you just pay me $300 now.\" Driver B, believing Driver A might have a case, agrees and pays $300. It later turns out the traffic camera clearly shows Driver B had the green light, meaning Driver A's claim would have failed.",
+  issue: "Driver B v. Driver A. Was Driver A's promise not to sue valid consideration for the $300 payment, given that the underlying claim would actually have failed?",
+  rule: "A promise not to sue (forbearance) is good consideration even if the underlying claim would have lost, provided the claimant honestly believed in the claim at the time. It is only invalid if there was no honest belief in the claim, or if it was extracted through improper pressure.",
+  application: "Driver A genuinely believed Driver B ran the red light when making the forbearance promise — there's no suggestion of bad faith or knowledge that the claim was baseless. The fact that the traffic camera later proved the belief wrong doesn't retroactively destroy the consideration; what matters is the honesty of the belief at the time of the deal, not whether the claim would ultimately have succeeded.",
+  conclusion: "The forbearance was valid consideration; the $300 payment is binding and Driver B cannot recover it merely because the underlying claim turned out to be unfounded."
+},
+{
+  ch: 8,
+  topic: "Part payment of a debt — accord and satisfaction",
+  scenario: "A supplier is owed $10,000 by a client. The client, in financial difficulty, offers to pay $7,000 immediately in full satisfaction of the debt if the supplier agrees to accept it as final. The supplier agrees, accepts the $7,000, and cashes the cheque — then six months later sues for the remaining $3,000, arguing the original promise to accept less was never binding.",
+  issue: "The supplier v. the client. Can the supplier recover the remaining $3,000 after agreeing to accept a lesser sum in full satisfaction and actually cashing the payment?",
+  rule: "The general rule is that a creditor can still claim the balance of a debt despite agreeing to accept less — a bare promise to accept part-payment lacks consideration, since the debtor is only doing part of what they already owed. Exceptions include: payment under seal, something new (however small) added to the part payment, applicable statute, or promissory estoppel where reliance would make it unfair to go back on the reduced-payment agreement.",
+  application: "On the facts given, there is no seal, no statute mentioned, and nothing new offered beyond the reduced cash amount itself — this looks like a bare agreement to accept less of the same kind of payment already owed, which ordinarily fails for lack of consideration under the general rule. Whether promissory estoppel might rescue the client depends on facts not given here (such as whether the client changed its position in reliance), but on the bare facts the general rule governs.",
+  conclusion: "Absent some additional factor (seal, new consideration, statute, or provable detrimental reliance), the supplier can still sue for the remaining $3,000 despite having accepted and cashed the $7,000 part payment."
+},
+
+// ============================= CHAPTER 9 — REPRESENTATIONS & TERMS =============================
+{
+  ch: 9,
+  topic: "Innocent misrepresentation — rescission without tort damages",
+  scenario: "Selling a used boat, Dana tells a buyer, \"She's never taken on water, runs perfectly.\" In fact the boat flooded in a storm two years earlier and was repaired. Dana genuinely forgot the incident when she made the statement. The buyer purchases the boat relying on that assurance, and the hull fails within a month, traced to corrosion from the old flood.",
+  issue: "The buyer v. Dana (seller). Can the buyer rescind the sale (or claim damages) based on Dana's statement that the boat \"never took on water,\" even though Dana believed it when she said it?",
+  rule: "Misrepresentation requires a false, positive statement of past/present fact that induced the contract. The speaker's own carelessness or honesty is irrelevant to whether rescission is available — even an innocent misrepresentation supports rescission, so long as it was false, factual, and material to a reasonable buyer and actually relied on by this buyer. Tort damages, by contrast, need negligence (should have known) or fraud (knew/was reckless) — mere innocent belief gives rescission only, not damages.",
+  application: "\"Never taken on water\" is a positive statement of past fact, not opinion or puff, and it is false. A flooding history is plainly material to a reasonable boat buyer, and this buyer relied on it in purchasing. Because Dana genuinely forgot the flood, this is an innocent misrepresentation, not negligent or fraudulent — she had no reason to know it was false. That supports rescission of the sale, but not tort damages, since fault (negligence or fraud) is missing.",
+  conclusion: "The buyer can rescind the contract (return the boat, recover the price) but cannot claim additional tort damages, since the misrepresentation was innocent."
+},
+{
+  ch: 9,
+  topic: "Parol evidence rule and collateral contract exception",
+  scenario: "A car dealer tells a buyer verbally, \"Don't worry, this used car comes with a full one-year warranty,\" to close the sale. The written sale contract the buyer signs minutes later says nothing about any warranty and includes a clause stating \"this writing contains the entire agreement.\" When the transmission fails a month later, the dealer refuses to honour any warranty, pointing to the entire-agreement clause.",
+  issue: "The buyer v. the dealer. Can the buyer rely on the dealer's verbal warranty promise despite the written contract's entire-agreement clause and the parol evidence rule?",
+  rule: "The parol evidence rule generally excludes outside evidence that would contradict or add to a written contract meant to be the whole deal. One recognized way around it is a collateral contract: a side promise, supported by its own consideration (here, going through with the purchase), that can be enforced separately from the main written document, especially where it induced the buyer to sign.",
+  application: "The dealer's verbal warranty promise was made specifically to induce the buyer to sign, immediately before signing — a classic fact pattern for a collateral contract. Even though the written document contains an entire-agreement clause, courts have treated an entire-agreement clause as going to the main contract's own terms, not necessarily foreclosing a genuinely separate collateral promise that induced entry into the main deal, particularly where the buyer can show the oral promise was clear and relied upon.",
+  conclusion: "The buyer has a strong argument that the verbal warranty survives as an enforceable collateral contract, despite the written agreement's entire-agreement clause and the general parol evidence rule."
+},
+{
+  ch: 9,
+  topic: "Exclusion clause — reasonable notice before contracting",
+  scenario: "A customer rents a kayak from an outfitter. She pays at a counter and is handed a rental slip; only after paying does she notice, in small print on the back of the slip, a clause excluding all liability for equipment defects. The kayak has a defective seal and takes on water, ruining her phone and camera. The outfitter points to the exclusion clause.",
+  issue: "The customer v. the outfitter. Is the exclusion clause enforceable against her, given when and how she learned of it?",
+  rule: "An exclusion clause is enforced only if reasonable notice of it was given before the contract was made, along with proof the other party assented to it, and provided it actually covers the facts and isn't unconscionable or barred by public policy. Notice given only after payment (when the contract has already been made) is generally too late.",
+  application: "The customer paid first and only saw the exclusion clause afterward, printed in small text on the back of a slip handed to her after the transaction was complete. This is notice after the contract was already formed, not reasonable notice beforehand — there is no evidence she assented to this specific term before paying, unlike a case where terms are clearly posted or signed before money changes hands.",
+  conclusion: "The exclusion clause is likely unenforceable against the customer because notice came too late, after the contract was already made; the outfitter remains liable for the defective equipment."
+},
+{
+  ch: 9,
+  topic: "Implied duty of good faith performance",
+  scenario: "A franchisor privately decides to terminate a franchisee's territory and award it to a larger competing franchisee, while continuing to tell the current franchisee for months that \"everything's fine, keep investing in your store as planned.\" The franchisee spends heavily on renovations based on those assurances, only to be terminated right after finishing the renovations.",
+  issue: "The franchisee v. the franchisor. Does the franchisor's conduct breach an implied duty, even though nothing in the written franchise agreement was technically broken?",
+  rule: "Every contract carries an implied duty of honest performance: parties cannot lie or knowingly mislead each other about matters directly linked to the performance of the contract. This duty applies to every contract and cannot be excluded by the parties, though it does not require acting in the other side's interest or renegotiating the deal (Bhasin v Hrynew).",
+  application: "The franchisor actively and knowingly misled the franchisee about its true plans (\"everything's fine, keep investing\") while secretly planning to terminate and reassign the territory — this is not mere silence or hard bargaining, but active, knowing dishonesty about facts directly tied to how the relationship would be performed going forward. The franchisee's heavy reliance on those false assurances (investing in renovations) is exactly the harm this duty is meant to prevent.",
+  conclusion: "The franchisor likely breached the implied duty of honest performance, regardless of what the written agreement said, because it knowingly misled the franchisee about matters central to performing the contract."
+},
+{
+  ch: 9,
+  topic: "Contra proferentem — ambiguity against the drafter",
+  scenario: "A commercial lease drafted entirely by the landlord contains a rent-adjustment clause allowing the landlord to \"adjust rent as needed.\" The landlord later uses this clause to quadruple the rent mid-term. The tenant argues the clause was only meant to allow modest inflation-based adjustments, not an unlimited increase.",
+  issue: "The tenant v. the landlord. How should the ambiguous phrase \"adjust rent as needed\" be interpreted?",
+  rule: "Contract interpretation asks what a reasonable business person would understand the words to mean, considering the surrounding circumstances; where a standard-form clause is genuinely ambiguous, contra proferentem resolves that ambiguity against whichever party drafted it — here, the landlord.",
+  application: "\"Adjust rent as needed\" is genuinely ambiguous: it could mean small periodic adjustments tracking costs, or an unlimited power to set any price. The landlord drafted the clause unilaterally in a standard commercial lease, and quadrupling the rent is a far more drastic reading than a reasonable tenant signing a commercial lease would likely have understood from that vague phrase. Since the landlord drafted it and the ambiguity is real, contra proferentem favours the narrower, tenant-protective reading.",
+  conclusion: "The clause should be read narrowly, as allowing only modest, reasonable rent adjustments — not the landlord's unilateral quadrupling of the rent."
+},
+
+// ============================= CHAPTER 10 — CONTRACTUAL DEFECTS =============================
+{
+  ch: 10,
+  topic: "Minor's capacity — affirmation after reaching majority",
+  scenario: "A 17-year-old, Sam, signs a one-year gym membership contract for $900, paid in full upfront, to use a specialized climbing wall (not a necessity). Three months later Sam turns 18, keeps using the gym for another two months without complaint, and then tries to cancel the whole contract and get a refund for the unused months, arguing he was a minor when he signed.",
+  issue: "Sam (signer, a minor at formation) v. the gym. Can Sam avoid the membership contract as a minor, given he kept using it for two months after turning 18?",
+  rule: "Contracts for necessities are enforceable against a minor; a gym membership for a non-essential recreational service is not a necessity. Non-necessity contracts are voidable by the minor, but the minor must act within a reasonable time after reaching the age of majority — continuing to accept the benefit of the contract after turning 18 can amount to affirmation, which forfeits the right to avoid it.",
+  application: "This membership is not a necessity, so ordinarily Sam could have avoided it as a minor. However, Sam turned 18 and then kept using the climbing wall for two more months before attempting to cancel — that is active, ongoing acceptance of the contract's benefit well after he was capable of deciding for himself, not a prompt disaffirmance. This looks like affirmation rather than a timely avoidance.",
+  conclusion: "Sam has likely affirmed the contract by continuing to use the gym for two months as an adult, and cannot now retroactively avoid it or recover a refund for the earlier period."
+},
+{
+  ch: 10,
+  topic: "Economic duress — no practical alternative",
+  scenario: "A small bakery's only commercial-grade oven breaks two days before its biggest holiday order is due. A repair technician, aware there's no other option in town in time, says he'll fix it \"but only for triple my normal rate, cash now, or I'm not coming.\" The bakery owner, with no other way to make the deadline, agrees and pays in full. Afterward, she wants to recover the amount above the technician's normal rate.",
+  issue: "The bakery owner v. the technician. Can she recover the excess she paid above the normal repair rate, on the basis that her agreement was coerced?",
+  rule: "Economic duress can void a transaction where illegitimate pressure left the victim no practical alternative. Courts weigh: (1) whether the victim had no practical alternative (the most important factor), (2) bad faith by the pressuring party, (3) protest at the time, (4) absence of legal advice, and (5) how promptly the victim acted afterward to challenge the payment.",
+  application: "The technician knew he was the only realistic option before the deadline and exploited that leverage to demand triple his normal rate — this is the kind of illegitimate, opportunistic pressure the doctrine targets, not an ordinary market-driven price increase. The bakery owner had no practical alternative (no other technician available in time) and was acting under acute time pressure with no opportunity to seek advice. Prompt action afterward to recover the excess supports her position.",
+  conclusion: "The excess payment above the technician's normal rate was likely extracted by economic duress and can be recovered; the overcharge portion of the agreement is voidable."
+},
+{
+  ch: 10,
+  topic: "Unconscionability — inequality of bargaining power",
+  scenario: "A gig-economy delivery app requires all drivers to agree, as a condition of using the app at all, that any dispute must be arbitrated in a foreign country, with a mandatory filing fee exceeding a month's typical driver earnings. A driver injured on the job tries to sue the company directly in local court; the company points to the arbitration clause.",
+  issue: "The driver v. the delivery company. Is the arbitration clause enforceable against the driver, or does it fail for unconscionability?",
+  rule: "Unconscionability requires (1) substantial inequality of bargaining power and (2) substantially unfair terms; together these create a rebuttable presumption of unconscionability (rebuttable by, for example, independent legal advice). Courts no longer require proof that the stronger party knowingly exploited the weaker one (Uber v Heller).",
+  application: "There is a stark inequality of bargaining power: an individual driver has no ability to negotiate a take-it-or-leave-it app agreement imposed by a large company. The terms are substantially unfair: a filing fee exceeding a month's income for a typical driver, requiring arbitration in a distant foreign country, effectively makes it practically impossible for a driver to ever bring a claim. There's no suggestion of independent legal advice or any other factor that would rebut the presumption of unconscionability.",
+  conclusion: "The arbitration clause is likely unconscionable and unenforceable; the driver can pursue the claim in local court instead."
+},
+{
+  ch: 10,
+  topic: "Frustration vs. an ordinary business risk",
+  scenario: "An event-planning company contracts to supply decorations for a large outdoor festival. Weeks before the event, the city unexpectedly revokes the festival's permit entirely due to a new, previously-unannounced bylaw, making the event legally impossible to hold anywhere in the city. The decoration company had already purchased custom materials and wants to know if it can be excused from further performance.",
+  issue: "The decoration company v. the festival organizer. Is the contract discharged by frustration, given the city's permit revocation?",
+  rule: "Frustration discharges a contract where a later, uncontrollable event makes performance impossible or radically different from what was intended — not merely harder, costlier, or delayed, and not a risk the contract itself already allocated or that was self-induced. Provincial Frustrated Contracts Acts then generally discharge unperformed obligations and allow recovery of payments, with discretionary relief for wasted expense.",
+  application: "The city's sudden, unannounced bylaw revoking the permit is an outside, uncontrollable event that neither party caused or could have anticipated, and it makes holding the festival at all legally impossible — not merely more expensive or delayed, but impossible outright. This is a strong frustration case, distinguishable from ordinary business risks like cost increases or difficulty obtaining financing, which courts have refused to treat as frustrating.",
+  conclusion: "The contract is very likely frustrated; both parties are relieved of further performance, and the decoration company may seek discretionary relief for its wasted expense on custom materials under the applicable Frustrated Contracts Act."
+},
+{
+  ch: 10,
+  topic: "Illegality and severance",
+  scenario: "An employment contract for a junior hairstylist includes a clause barring her from working as a stylist anywhere within 100 kilometres of the salon for five years after leaving. She quits and takes a job at a salon 8 kilometres away; her old employer sues to enforce the full restraint.",
+  issue: "The employer v. the former employee. Is the 100km/5-year restraint-of-trade clause enforceable in whole or in part?",
+  rule: "A restraint of trade clause is valid at common law only if reasonable in area, duration, and circumstances, judged against what is genuinely necessary to protect a legitimate business interest. Where a clause overreaches, a court may apply blue pencil severance (deleting only the offending words, if what remains still makes sense) or notional severance (rewriting it to something lawful), rather than enforcing the whole clause as written.",
+  application: "A 100km radius and 5-year duration for a junior stylist (not a senior stylist with a large personal client following) is likely far broader than necessary to protect any legitimate interest the salon has — this looks unreasonable in both area and duration. Courts are generally reluctant to rewrite employment restraints extensively in the employee's disfavour, making notional severance (judicially rewriting the term down to something reasonable) less likely to be available here than for commercial contracts; blue pencil severance may not leave a sensible clause either.",
+  conclusion: "The restraint clause, as written, is likely unenforceable as unreasonably broad; the employer cannot stop the hairstylist from working 8 kilometres away."
+},
+
+// ============================= CHAPTER 11 — DISCHARGE & BREACH =============================
+{
+  ch: 11,
+  topic: "Intermediate term — trivial breach doesn't justify discharge",
+  scenario: "A catering contract requires \"white tablecloths\" for a corporate gala. The caterer shows up with cream-coloured tablecloths that are otherwise identical in quality and function. The client refuses to pay anything and tries to cancel the whole $15,000 contract, arguing breach of a condition.",
+  issue: "The client v. the caterer. Is \"white tablecloths\" a condition (letting the client discharge the whole contract) or a lesser term, given the breach is trivial (cream vs. white) and the rest of the service was performed as agreed?",
+  rule: "Terms are classified as conditions (breach lets the innocent party discharge + claim damages), warranties (damages only), or intermediate/innominate terms (classification depends on how serious the actual breach turns out to be — Hong Kong Fir Shipping v Kawasaki Kisen Kaisha). Even a technical breach of an exact-performance term does not automatically justify discharging the whole contract if the defect is trivial and doesn't substantially deprive the innocent party of the contract's benefit; in such cases, substantial performance principles can leave the client only a price reduction for the cost of curing the defect, not a right to discharge.",
+  application: "A colour mismatch between cream and white tablecloths is a minor, cosmetic shortfall that does not deprive the client of the substantial benefit of the catering contract — the event still proceeded with full catering service. Treating this clause as an intermediate term, the actual breach here is trivial, not serious, so it does not support discharge of the whole $15,000 contract. The client's remedy is a price reduction reflecting any cost to address the mismatch (e.g., rental of correct linens), not a refusal to pay at all.",
+  conclusion: "The client cannot discharge the contract or withhold full payment; at most, the client is entitled to a modest deduction reflecting the minor defect, and must otherwise pay for the service actually rendered."
+},
+{
+  ch: 11,
+  topic: "Anticipatory breach and the election to affirm or discharge",
+  scenario: "A supplier signs a contract to deliver custom equipment by June 1. On April 1, the supplier emails the buyer: \"Just so you know, we've decided not to proceed with your order at all.\" The buyer does nothing in response, hoping the supplier changes its mind, and waits until June 2 — the day after the original deadline — to finally source the equipment elsewhere at a higher price, then sues for the price difference.",
+  issue: "The buyer v. the supplier. Did the buyer need to wait until June 1 to act, and does waiting until June 2 affect the buyer's remedy?",
+  rule: "Anticipatory breach lets the innocent party sue immediately once the other side clearly signals, in words or conduct, that it won't perform — there's no need to wait for the actual due date. But an unaccepted repudiation is \"like a thing writ in water\": the contract isn't terminated until the innocent party elects to accept the repudiation and discharge; until then, the contract technically remains alive, and delay can affect what damages are recoverable (e.g., mitigation obligations still run once a reasonable person would have acted).",
+  application: "The supplier's April 1 email was a clear anticipatory breach — an unambiguous statement it would not perform. The buyer was entitled to treat this as a breach immediately and source alternatives right away, rather than waiting for June 1. By waiting until June 2 to cover, despite having clear notice of non-performance two months earlier, the buyer likely failed to mitigate promptly once a reasonable party would have acted, which can reduce (though probably not eliminate) the price-difference damages recoverable.",
+  conclusion: "The buyer can still recover the price difference in principle, since the supplier's anticipatory breach was real and the contract was eventually treated as discharged, but the buyer's own delay in covering may reduce the damages awarded for failing to mitigate promptly."
+},
+{
+  ch: 11,
+  topic: "Termination by agreement — accord and satisfaction",
+  scenario: "A contractor has fully built and delivered a custom shed under a $6,000 contract; the homeowner has not yet paid. The homeowner, unhappy with a small cosmetic flaw, says \"I'll only pay you $5,000 and call it even — take it or leave it.\" The contractor, wanting to avoid a dispute, agrees to accept $5,000 as final. He is later advised this agreement might not be binding since he gave nothing new for the $1,000 discount.",
+  issue: "The contractor v. the homeowner. Is the agreement to accept $5,000 in full satisfaction binding, even though the contractor already fully performed?",
+  rule: "Where one side has fully performed and the other hasn't paid, releasing the non-performer from the remaining obligation requires accord and satisfaction: because a bare promise to accept less lacks consideration on its own, the non-performer (here, the homeowner) must give the contractor something NEW in exchange for being let off the remaining amount — the same consideration problem that applies to part-payment-of-debt scenarios.",
+  application: "The homeowner offered nothing new beyond simply paying a reduced amount of money already owed under the finished contract — no earlier payment date, no different payment method, no additional item. This is the classic case where a bare agreement to accept less lacks consideration, since the contractor is only accepting a portion of what was already due for completed work, with nothing extra offered in exchange.",
+  conclusion: "Absent some additional \"satisfaction\" beyond the reduced cash sum itself, the agreement to accept $5,000 as final likely isn't binding, and the contractor can still claim the remaining $1,000 owed under the original contract."
+},
+{
+  ch: 11,
+  topic: "Entire contract vs. divisible/instalment obligations",
+  scenario: "A landscaper is hired to mow a large estate's lawn 10 times over a summer, paid $100 per cut, no mention of payment being held back until all 10 are done. After 4 cuts, the landscaper's equipment is stolen and he stops performing, having been paid for the first 4 cuts already. The estate owner argues the landscaper breached the whole contract and demands the $400 already paid be returned.",
+  issue: "The estate owner v. the landscaper. Is the landscaper entitled to keep the $400 already earned for completed cuts, despite stopping before finishing all 10?",
+  rule: "Where a contract involves multiple discrete tasks and nothing indicates the deal is structured so that no payment is owed until everything is finished (an \"entire contract\"), each completed task earns its proportional share of the price, even if the party stops partway — contrast with an entire contract, where a party who walks away half-done generally gets nothing for labour already performed.",
+  application: "This arrangement — a per-cut price, with no indication payment is withheld until all 10 cuts are complete — is a divisible, instalment-style contract rather than an entire contract. Each of the 4 completed cuts earned its own $100 share, fully and separately, regardless of what happens with the remaining 6. The landscaper's inability to finish the remaining cuts may expose him to a breach claim for the unperformed portion, but it doesn't claw back what was already properly earned for the completed, paid-for cuts.",
+  conclusion: "The landscaper is entitled to keep the $400 for the 4 completed cuts; the estate owner cannot recover that amount, though it may have a separate claim for any cost of completing the remaining cuts elsewhere."
+},
+{
+  ch: 11,
+  topic: "Self-induced impossibility vs. frustration",
+  scenario: "A caterer contracts to cook a reception dinner using a rented commercial kitchen. Three days before the event, the caterer is locked out of the kitchen because he failed to pay the rental invoice on time, despite having the funds available. He tells the client he can't perform and that this is a frustrating event beyond his control.",
+  issue: "The caterer v. the client. Is the caterer excused from performing on the basis of frustration?",
+  rule: "Frustration requires a later event beyond either party's control that makes performance impossible or radically different — it specifically excludes self-induced impossibility, where the party claiming frustration caused its own inability to perform.",
+  application: "The lockout was caused directly by the caterer's own failure to pay a rental invoice he had the funds to pay — this is not an outside, uncontrollable event, but a problem of the caterer's own making. Self-induced impossibility is expressly excluded from frustration; a party cannot excuse non-performance on the basis of a problem it created through its own default.",
+  conclusion: "The caterer is not excused by frustration; this is ordinary breach of contract, since the impossibility was self-induced rather than caused by an outside, uncontrollable event."
+},
+
+// ============================= CHAPTER 12 — REMEDIES =============================
+{
+  ch: 12,
+  topic: "Mitigation and remoteness limiting expectation damages",
+  scenario: "A manufacturer breaches a supply contract to deliver custom parts worth $50,000 to a client's factory. The client, instead of buying substitute parts elsewhere (available at a slightly higher price), does nothing for six months, loses a major downstream contract as a result, and then sues for the full lost profit on that downstream contract.",
+  issue: "The client (plaintiff) v. the manufacturer (defendant, in breach). How much can the client recover — the lost downstream-contract profit, given it did nothing to replace the parts for six months?",
+  rule: "Expectation damages put the plaintiff where performance would have left them, but two limiting principles apply: (1) remoteness — a loss is recoverable only if the defendant actually knew, or a reasonable person would have foreseen, that this unusual loss might result, assessed at the time of contracting (Victoria Laundry v Newman: ordinary lost profit was recoverable, an unusually lucrative hidden contract was not); and (2) mitigation — a plaintiff cannot recover for losses it unreasonably failed to minimize; readily available substitute performance should generally be sought.",
+  application: "Substitute parts were available at a slightly higher price, so the client's six-month inaction is very likely unreasonable mitigation — damages should be reduced to what a reasonably prompt cover purchase would have cost, not the full downstream loss. Separately, the lost downstream-contract profit is the kind of unusual, highly specific loss that resembles the unrecovered dyeing-contract loss in Victoria Laundry: unless the manufacturer actually knew about this specific downstream contract at the time of contracting, that loss is too remote to recover.",
+  conclusion: "The client's damages should be limited to the ordinary cost of obtaining substitute parts promptly (the cover price difference), not the lost downstream profit — barred both by failure to mitigate and by remoteness."
+},
+{
+  ch: 12,
+  topic: "Specific performance — adequacy of damages for unique goods",
+  scenario: "A collector agrees to buy a one-of-a-kind, hand-built guitar from a luthier for $12,000, paying a deposit. Before delivery, the luthier backs out, wanting to sell the guitar to another buyer for $20,000. The original collector sues, seeking an order forcing the luthier to hand over the specific guitar rather than just a refund and damages.",
+  issue: "The collector v. the luthier. Should the court order specific performance (delivery of the actual guitar), or is a damages award adequate?",
+  rule: "Specific performance is only available where money damages would be inadequate — classically, for truly unique goods that cannot be replaced in the market, not for ordinary fungible or mass-produced items, and subject to no undue judicial-supervision problems, no personal-service element, and mutuality between the parties.",
+  application: "A one-of-a-kind, hand-built guitar is exactly the kind of unique item for which no substitute exists in the market — unlike a mass-produced instrument, money damages (even the $20,000 difference) cannot actually get the collector the specific thing bargained for. There's no ongoing supervision problem (a one-time handover, not an ongoing relationship to monitor), no personal-service issue (the luthier isn't being asked to perform personally, just deliver a finished object), and mutuality isn't in question on these facts.",
+  conclusion: "Specific performance is likely available and appropriate here: the court can order the luthier to deliver the specific guitar to the collector, rather than limiting the collector to money damages."
+},
+{
+  ch: 12,
+  topic: "Liquidated damages vs. unenforceable penalty",
+  scenario: "A wedding venue contract includes a clause: \"If the client cancels for any reason, client forfeits the full $25,000 deposit, regardless of when cancellation occurs or whether the venue is rebooked.\" A client cancels eight months in advance; the venue immediately rebooks the date at full price to another couple, suffering no actual loss, but still demands the full $25,000.",
+  issue: "The client v. the venue. Is the $25,000 forfeiture clause a valid liquidated damages clause, or an unenforceable penalty?",
+  rule: "Parties may pre-agree a genuine estimate of likely loss (a liquidated damages clause), which courts will enforce regardless of the actual loss turning out to be more or less. But where the clause functions as a scare-tactic or bullying amount rather than a genuine pre-estimate of loss — particularly one that applies identically regardless of timing or actual harm — it is an unenforceable penalty, and the court calculates damages the ordinary way instead.",
+  application: "A flat $25,000 forfeiture that applies identically whether cancellation happens the day before the wedding or eight months in advance, and regardless of whether the venue actually suffers any loss (as shown here, where it was immediately rebooked at full price with zero actual loss), looks far more like a fixed deterrent penalty than a genuine pre-estimate of likely loss tailored to timing or mitigation. A genuine liquidated damages clause would typically scale with how much notice was given and the realistic chance of rebooking.",
+  conclusion: "The $25,000 flat forfeiture clause is likely an unenforceable penalty rather than valid liquidated damages; the venue's actual recoverable damages should instead be calculated normally, and given it suffered no real loss here, little or nothing would be owed."
+},
+{
+  ch: 12,
+  topic: "Unjust enrichment as an alternative to a bad bargain",
+  scenario: "A contractor agrees to build a custom deck for a flat $8,000, significantly underpricing the true market value of the work due to a calculation error. Partway through, realizing the mistake but wanting to protect her reputation, she keeps going and finishes the job (true market value of the completed work: $18,000). The homeowner then breaches by refusing to pay anything at all, citing an unrelated dispute.",
+  issue: "The contractor v. the homeowner. Should the contractor sue for the $8,000 contract price, or is there a better remedy available given the homeowner's breach?",
+  rule: "Where a contract is discharged for the other side's breach, the innocent party may choose to sue in unjust enrichment instead of for ordinary contract damages. This can be more lucrative where the underlying deal was a bad bargain for the innocent party, because restitution is based on the fair market value of what was actually given, not the (lower) contract price — contract trumps unjust enrichment only while the contract is still operative; once discharged for breach, the plaintiff has a choice of remedy (Boomer v Muir).",
+  application: "The homeowner's refusal to pay anything is a breach that discharges the contract, opening the door to the contractor choosing unjust enrichment instead of a contract claim. Since the contract price ($8,000) was well below the true market value of the completed work ($18,000) due to the contractor's own pricing error, suing for ordinary contract damages would cap her recovery at the bad bargain she made. Suing instead in unjust enrichment lets her claim restitution measured by the market value of the benefit actually conferred on the homeowner.",
+  conclusion: "The contractor is better off suing in unjust enrichment, which can allow recovery closer to the deck's true $18,000 market value, rather than being capped at the underpriced $8,000 contract figure."
+},
+{
+  ch: 12,
+  topic: "Cost of cure vs. loss of value",
+  scenario: "A homeowner pays a contractor to install a specific, more expensive brand of insulation throughout a renovation, as explicitly specified in the contract (important to the homeowner for environmental reasons). The contractor instead installs a cheaper, functionally equivalent brand that performs identically and does not affect the home's resale value at all. Removing and replacing it now would cost $40,000; the value difference between the two insulation types is effectively zero.",
+  issue: "The homeowner v. the contractor. Can the homeowner recover the $40,000 cost of tearing out and replacing the insulation, or only the (zero) difference in value?",
+  rule: "Where a defect is technically curable but the cost of cure is wildly disproportionate to any actual difference in value, courts may refuse to award the cost of cure and limit damages to the loss in value instead — unless the plaintiff can show a genuine, legitimate interest in having the specified work actually performed, beyond just resale value (as in Groves v John Wunder, where cost-of-cure was awarded despite exceeding the value added, because the re-levelling was specifically bargained for).",
+  application: "There is no measurable difference in market value between the two insulation types, and the cost to cure ($40,000) is dramatically disproportionate to that zero value difference. However, the homeowner specified this particular brand for a genuine, stated personal reason (environmental preference), not merely as an incidental detail — similar to Groves, where the promisee's specific reason for wanting the work done was treated as a legitimate interest independent of resale value. Courts are split on how far environmental/personal-preference reasons go in justifying a grossly disproportionate cost of cure, unlike the pool case where no such strong independent interest was shown.",
+  conclusion: "This is a genuinely close call: a court could award the $40,000 cost of cure if it accepts the homeowner's environmental preference as a legitimate interest independent of resale value (as in Groves), or could limit the homeowner to nominal/zero value-based damages if it treats the cost as grossly disproportionate (as in the pool case) — the homeowner's strongest argument is to frame the insulation choice as the very thing bargained for, not an incidental term."
+}
+
+];
+
+const $ = id => document.getElementById(id);
+const CHAPTERS = [0, 7, 8, 9, 10, 11, 12];   // 0 = all chapters
+let chapter = 0, order = [], pos = 0;
+
+function poolIdx(ch) {
+  return SCENARIOS.map((s, i) => i).filter(i => !ch || SCENARIOS[i].ch === ch);
+}
+
+function shuffled(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function start() {
+  const pool = poolIdx(chapter);
+  order = $("shuffle").checked ? shuffled(pool) : pool;
+  pos = 0;
+  show();
+}
+
+function show() {
+  const s = SCENARIOS[order[pos]];
+  $("tag").textContent = "Ch " + s.ch + " · " + s.topic;
+  $("count").textContent = "Scenario " + (pos + 1) + " of " + order.length;
+  $("bar").style.width = ((pos + 1) / order.length * 100) + "%";
+  for (const key of ["scenario", "issue", "rule", "application", "conclusion"]) $(key).textContent = s[key];
+  $("answer").hidden = true;
+  $("reveal").hidden = false;
+  $("reveal").setAttribute("aria-expanded", "false");
+  $("prev").disabled = pos === 0;
+  $("next").disabled = pos === order.length - 1;
+}
+
+function move(step) {
+  const to = pos + step;
+  if (to < 0 || to >= order.length) return;
+  pos = to;
+  show();
+  const card = document.querySelector(".facts");
+  if (card.getBoundingClientRect().top < 0) card.scrollIntoView();
+}
+
+for (const ch of CHAPTERS) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = ch ? "Ch " + ch : "All chapters";
+  b.dataset.ch = ch;
+  b.setAttribute("aria-pressed", String(ch === chapter));
+  b.addEventListener("click", () => {
+    chapter = ch;
+    for (const c of $("chips").children) c.setAttribute("aria-pressed", String(Number(c.dataset.ch) === ch));
+    start();
+  });
+  $("chips").appendChild(b);
+}
+
+$("reveal").addEventListener("click", () => {
+  $("answer").hidden = false;
+  $("reveal").setAttribute("aria-expanded", "true");
+  $("reveal").hidden = true;
+  $("answer").focus({ preventScroll: true });
+});
+$("prev").addEventListener("click", () => move(-1));
+$("next").addEventListener("click", () => move(1));
+$("shuffle").addEventListener("change", start);
+$("restart").addEventListener("click", () => { start(); window.scrollTo(0, 0); });
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowLeft") move(-1);
+  if (e.key === "ArrowRight") move(1);
+});
+
+start();
+</script>
+</body>
+</html>
